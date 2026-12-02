@@ -30,6 +30,7 @@ const VerticalFeatureRow = (props: IVerticalFeatureRowProps) => {
       </div>
 
       <div className="w-full p-6 sm:w-1/2">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${router.basePath}${props.image}`} alt={props.imageAlt} />
       </div>
     </div>

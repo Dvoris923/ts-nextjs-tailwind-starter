@@ -21,25 +21,25 @@ const fields: {
   placeholder: string;
   autoComplete: string;
 }[] = [
-  {
-    key: 'name',
-    label: 'Ваше ім’я',
-    placeholder: 'Наприклад, Олександр',
-    autoComplete: 'given-name',
-  },
-  {
-    key: 'phone',
-    label: 'Номер телефону',
-    placeholder: '+380 __ ___ __ __',
-    autoComplete: 'tel',
-  },
-  {
-    key: 'car',
-    label: 'Марка та модель авто',
-    placeholder: 'Наприклад, BMW 5 Series',
-    autoComplete: 'off',
-  },
-];
+    {
+      key: 'name',
+      label: 'Ваше ім’я',
+      placeholder: 'Наприклад, Олександр',
+      autoComplete: 'given-name',
+    },
+    {
+      key: 'phone',
+      label: 'Номер телефону',
+      placeholder: '+380 __ ___ __ __',
+      autoComplete: 'tel',
+    },
+    {
+      key: 'car',
+      label: 'Марка та модель авто',
+      placeholder: 'Наприклад, BMW 5 Series',
+      autoComplete: 'off',
+    },
+  ];
 
 function validate(field: Field, value: string) {
   const text = value.trim();
@@ -81,6 +81,7 @@ function Asset({ name, fallback }: { name: string; fallback: string }) {
       </text>
     </svg>
   ) : (
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={`/assets/${name}.svg`}
       alt=""
@@ -281,11 +282,10 @@ export function BookingForm() {
                     }
                     aria-invalid={Boolean(errors[key])}
                     aria-describedby={errors[key] ? `${key}-error` : undefined}
-                    className={`${controlClass} ${
-                      errors[key]
+                    className={`${controlClass} ${errors[key]
                         ? 'border-[#fb718e]'
                         : 'border-[#38383b] hover:border-[#77777b]'
-                    }`}
+                      }`}
                   />
                   {errors[key] && (
                     <p
@@ -317,9 +317,8 @@ export function BookingForm() {
                     aria-describedby={
                       errors.service ? 'service-error' : undefined
                     }
-                    className={`${controlClass} appearance-none pr-10 ${
-                      errors.service ? 'border-[#fb718e]' : 'border-[#38383b]'
-                    }`}
+                    className={`${controlClass} appearance-none pr-10 ${errors.service ? 'border-[#fb718e]' : 'border-[#38383b]'
+                      }`}
                   >
                     <option value="" disabled>
                       Що вас цікавить?

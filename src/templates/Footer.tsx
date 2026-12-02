@@ -42,6 +42,7 @@ const DesignIcon: React.FC<DesignIconProps> = ({ name }) => {
   }
 
   return (
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={`${ASSET_PATH_PREFIX}/${isLocation ? '5c11a.svg' : 'd56b2.svg'}`}
       alt=""
